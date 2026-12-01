@@ -1,5 +1,5 @@
-// offline cache, version e2d83e1258. A new version replaces the old cache and the page reloads once.
-var CACHE = "bta-e2d83e1258", FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+// offline cache, version d502e0f983. A new version replaces the old cache and the page reloads once.
+var CACHE = "bta-d502e0f983", FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: "reload" }); })); })); self.skipWaiting(); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n !== CACHE; }).map(function (n) { return caches.delete(n); })); })); self.clients.claim(); });
 self.addEventListener("fetch", function (e) {

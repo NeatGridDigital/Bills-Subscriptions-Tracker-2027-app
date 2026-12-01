@@ -86,7 +86,7 @@ h2.sec a,h2.sec button{font-size:13px;font-weight:700;color:var(--tanx)}
 .btn.bad{background:var(--bad2);color:var(--bad)}
 .btn svg{width:18px;height:18px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
-.chips button{background:var(--card);border-radius:99px;padding:9px 15px;font-weight:700;white-space:nowrap;font-size:14px}
+.chips button{flex:none;background:var(--card);border-radius:99px;padding:9px 15px;font-weight:700;white-space:nowrap;font-size:14px}
 .chips button.on{background:var(--ink);color:var(--bg)}
 .nav{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-b));width:min(440px,calc(100% - 32px));height:62px;border-radius:99px;background:var(--nav);color:var(--navx);display:flex;justify-content:space-around;align-items:center;box-shadow:0 10px 30px rgba(29,26,46,.25)}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;opacity:.6;padding:6px 8px}
@@ -423,7 +423,7 @@ h2.sec a,h2.sec button{font-size:13px;font-weight:700;color:var(--tanx)}
     var T = today(), tot = C.totals(S, T);
     var L = S.bills.filter(function (b) { return b.type === "Subscription"; }).sort(function (a, b) { return C.perMonth(b) - C.perMonth(a); });
     var act = L.filter(function (b) { return C.active(b, T); }), ended = L.filter(function (b) { return !C.active(b, T); });
-    var h = top("Subscriptions", plural(act.length, "active")) + '<div class="wrap">' + sampleBar() + '<button class="btn ghost sm" data-a="tab" data-v="more" style="margin-bottom:10px">' + I.back + "More</button>" +
+    var h = top("Subscriptions", act.length + " active") + '<div class="wrap">' + sampleBar() + '<button class="btn ghost sm" data-a="tab" data-v="more" style="margin-bottom:10px">' + I.back + "More</button>" +
       '<div class="bento"><div class="t big" style="grid-row:auto"><h4>Subscriptions a year</h4><div class="n">' + money(tot.subPm * 12, 0) + '</div><div class="s">' + money(tot.subPm) + ' a month</div></div>' +
       '<div class="t mint"><h4>Cut the maybes</h4><div class="n" style="font-size:22px">' + money(tot.cutPy, 0) + '</div><div class="s">saved a year</div></div><div class="t ink"><h4>Already saved</h4><div class="n" style="font-size:22px">' + money(tot.savedPy, 0) + '</div><div class="s">a year, cancelled</div></div></div>' +
       '<h2 class="sec"><span>Still worth it?</span></h2><p class="small" style="margin:-4px 4px 10px">Tap a rating. Maybe cancel and Cancel count in Cut the maybes.</p><div class="list">' +
